@@ -10,6 +10,15 @@ import urllib.request
 from .configuration import local_path
 
 
+class YouTubeAPIError(ValueError):
+    """Structured, credential-free error used to separate video failures from quota/auth failures."""
+
+    def __init__(self, status, reasons=()):
+        self.status = status
+        self.reasons = frozenset(reasons)
+        super().__init__(f'YouTube HTTP {status}：請檢查配額、影片可見性、留言狀態及金鑰權限。')
+
+
 def load_local(root, kind, config):
     spec = config['sources'][kind]
     if not spec.get('enabled'):
@@ -22,12 +31,16 @@ def load_local(root, kind, config):
         if not all(isinstance(r, dict) and r.get('is_mock') is True for r in rows):
             raise ValueError('mock 每筆必須明確設為 is_mock: true')
     else:
-        with path.open(encoding='utf-8-sig', newline='') as f:
-            reader = csv.DictReader(f)
-            required = {'id', 'source', 'text', 'published_at', 'is_mock'}
-            if not required.issubset(reader.fieldnames or []):
-                raise ValueError('CSV 缺少必要欄位：' + ', '.join(sorted(required)))
-            rows = list(reader)
+        try:
+            with path.open(encoding='utf-8-sig', newline='') as f:
+                reader = csv.DictReader(f)
+                required = {'id', 'source', 'text', 'published_at', 'is_mock'}
+                if not required.issubset(reader.fieldnames or []):
+                    raise ValueError('CSV 缺少必要欄位：' + ', '.join(sorted(required)))
+                rows = list(reader)
+        except UnicodeDecodeError:
+            # Excel on Traditional Chinese Windows often saves Big5/cp950.
+            raise ValueError('CSV 須為 UTF-8 編碼；Excel 請選「CSV UTF-8（逗號分隔）」另存') from None
     if not rows:
         raise ValueError('來源沒有資料；請先加入 CSV 紀錄或確認來源設定')
     return rows, {'collector': kind, 'network_used': False, 'warnings': []}
@@ -56,7 +69,12 @@ class YouTubeCollector:
                     self.sleeper(2 ** attempt)
                     continue
                 # Never surface request URLs or API keys in error messages.
-                raise ValueError(f'YouTube HTTP {exc.code}：請檢查配額、影片可見性、留言狀態及金鑰權限。') from None
+                try:
+                    error = json.loads(exc.read(65536)).get('error', {})
+                    reasons = [e['reason'] for e in error.get('errors', []) if isinstance(e, dict) and isinstance(e.get('reason'), str)]
+                except (ValueError, OSError, AttributeError, TypeError):
+                    reasons = []
+                raise YouTubeAPIError(exc.code, reasons) from None
             except (urllib.error.URLError, TimeoutError, OSError):
                 raise ValueError('YouTube 連線失敗；此次不寫入新結果。') from None
         raise ValueError('YouTube 請求失敗')
