@@ -1,8 +1,8 @@
-# 油品風向標 公司需求版 v2.0.0
+# 油品風向標 公司需求版 v3.0.0
 
 食用油迷思資訊頁與簡易問答，依公司 2026-11-19 文件更新。包含首頁、六類議題、對照明細、渠道筆數與比例、研究方法，以及僅查詢已審閱答案的問答。
 
-目前 20 題為編輯建立的候選示範。真實樣本、已審閱答案與正式 Top 20 尚待建立。初始問答會明確回覆尚未收錄。Cofacts 蒐集與 YouTube 前 100 篩選工作列於 CODEX_HANDOFF.md。
+目前 20 題為編輯建立的候選示範。真實樣本、已審閱答案與正式 Top 20 尚待建立。初始問答會明確回覆尚未收錄。v3 已新增 Cofacts、YouTube 候選搜尋、人工標註匯入及報告管線，操作方式見 [研究操作手冊](docs/research_operator.md)；資料與憑證不隨程式庫提供。
 
 ## 啟動
 
@@ -60,15 +60,8 @@ python -m unittest discover -s tests -q
 node --check web/app.js
 ```
 
-目前 31 項測試涵蓋 v1 管線與 v2 公開頁、審閱限制、排名計數、未知問句、撤回、資料版本和公開 API。瀏覽器已操作首頁、搜尋、明細、問答、正式排名空狀態與方法頁。Windows／macOS 實機驗證仍待完成。
+測試涵蓋 v1 管線、公開頁審閱限制、v3 研究管線，以及資料匯入至報告和 HTTP API 的離線整合。此次整合結果見 [PR #1 驗證紀錄](docs/integration_pr1.md)。Windows／macOS 實機驗證仍待完成。
 
-## Codex 與 GitHub
+## 版本控制與交接
 
-私人儲存庫：https://github.com/chessmanbry/oil-observatory 。先讀 AGENTS.md、CODEX_HANDOFF.md 與 docs/company_requirements.md。
-
-```bash
-git clone https://github.com/chessmanbry/oil-observatory.git
-cd oil-observatory
-```
-
-需要具備此私人儲存庫的存取權限。先前交接包中的 repository.bundle 保留同步前的本機提交歷史。GitHub 初始匯入由連線工具建立提交，檔案內容以 Git tree 雜湊核對。公開網站部署仍依公司文件的共同審閱流程執行。
+公開儲存庫：https://github.com/chessmanbry/oil-observatory 。開始前先讀 AGENTS.md、docs/research_operator.md 與 CODEX_HANDOFF.md（歷史交接紀錄）。推送前以 `git remote -v` 確認目標儲存庫。程式碼同步不代表網站已上線；公開網站部署須先完成指導老師與合作單位的共同審閱。
