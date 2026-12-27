@@ -26,7 +26,9 @@ let engine;
 const esc = escapeHTML;
 const detailLink = t => '#topic/' + encodeURIComponent(t.id);
 const format = n => n.toLocaleString('zh-TW');
-const download = '<a class="plain-link" href="./questions.csv" download>下載問答與出處 CSV ↓</a>';
+const download = window.oilCloud
+  ? '<a class="plain-link" href="#topics" data-export>下載問答與出處 CSV ↓</a>'
+  : '<a class="plain-link" href="./questions.csv" download>下載問答與出處 CSV ↓</a>';
 
 function topicCard(t) {
   return `<article class="topic-card">
@@ -79,6 +81,7 @@ function filterTopics() {
 function populateMethods() {
   const m = catalogue.meta;
   const local = catalogue.feedback_enabled === true;
+  const cloud = window.oilCloud;
   element('method-content').innerHTML = `
     <section class="method-card flow"><h2>從網路說法到解答</h2>
       <ol><li><strong>收集問題</strong>用關鍵字找出轉傳訊息和影片留言，按日期篩選、去重並歸類。</li>
@@ -108,8 +111,8 @@ function populateMethods() {
     <form id="feedback" class="method-card"><h2><label for="feedback-note">匿名使用回饋</label></h2>
       <p>哪些問題不好找？哪裡可以更清楚？請勿填寫姓名、電話、帳號或其他個人資料。</p>
       <textarea id="feedback-note" maxlength="500" required placeholder="例如，希望可以直接依料理方式篩選。"></textarea>
-      <p>${local?'只將意見文字保存於本機資料庫。':'下載的文字檔只包含你填寫的意見。網站不會上傳，請自行交給研究團隊。'}</p>
-      <button class="button primary" type="submit">${local?'送出匿名回饋':'下載匿名回饋檔'}</button>
+      <p>${cloud?'無須登入。回饋表只儲存意見和收件時間，僅管理員可查看。請不要在內容中留下個資。':local?'只將意見文字保存於本機資料庫。':'下載的文字檔只包含你填寫的意見。網站不會上傳，請自行交給研究團隊。'}</p>
+      <button class="button primary" type="submit">${local||cloud?'送出匿名回饋':'下載匿名回饋檔'}</button>
       <span id="feedback-status" role="status"></span>
     </form>`;
   element('feedback').onsubmit = async e=>{
@@ -122,7 +125,11 @@ function populateMethods() {
     const button = e.target.querySelector('button');
     button.disabled = true;
     try {
-      if (local) {
+      if (cloud) {
+        if(await cloud.feedback(feedback)!==true) throw Error();
+        element('feedback-note').value='';
+        status.textContent='已送出，謝謝你的建議。';
+      } else if (local) {
         const response = await fetch('./api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({feedback})});
         if (!response.ok || !(await response.json()).saved) throw Error();
         element('feedback-note').value='';
@@ -187,7 +194,8 @@ function route() {
 }
 
 function submitQuestion(question) {
-  if (!engine || !question) return;
+  if (!engine) { element('load-status').scrollIntoView(); return; }
+  if (!question) return;
   element('question').value = question;
   element('char-count').textContent = `${question.length} / 500 字`;
   location.hash = 'ask';
@@ -209,14 +217,19 @@ async function init() {
   try {
     const response = await fetch('./catalogue.json',{cache:'no-store'});
     if (!response.ok) throw new Error('內容暫時無法讀取，請稍後再試。');
-    catalogue = await response.json();
+    const base = await response.json();
+    catalogue = window.oilCloud ? await window.oilCloud.load(base) : base;
+    element('answer-result').replaceChildren();
     engine = matcher(catalogue);
+    element('hero-form').querySelector('button').disabled=false;
     populateHome();
     populateMethods();
     element('load-status').hidden = true;
     route();
   } catch (error) {
-    element('load-status').textContent = error.message;
+    element('load-status').hidden=false;
+    element('load-status').textContent = '題庫暫時無法讀取，請重新整理頁面。';
+    if(!engine) element('hero-form').querySelector('button').disabled=true;
   }
 }
 

@@ -1,0 +1,38 @@
+#review-room { width:min(1100px,96vw); max-height:92dvh; padding:24px; color:var(--ink); border:none; border-radius:16px; }
+#review-room:not(:has(.review-layout)) { max-width:520px; }
+#review-room::backdrop { background:#0e281fcc; }
+#review-room label { display:block; margin:14px 0; }
+#review-room :is(input,select,textarea) { width:100%; display:block; margin:6px 0; min-width:0; }
+#review-room textarea { min-height:98px; }
+#review-room button:not(.button) { color:var(--forest); border:none; background:var(--light); padding:6px 10px; border-radius:6px; }
+#review-room button:hover { filter:brightness(.93); }
+#review-room summary { cursor:pointer; color:var(--green); }
+#review-room details { padding:10px 0; border-top:1px solid var(--line); font-size:.9rem; }
+#review-room h3 { margin:10px 0; }
+#review-room h4 { margin:16px 0 5px; }
+#review-room #notice { color:#8d4e14; margin:8px 0; position:sticky;top:0; background:white;z-index:1; }
+.room-head,.room-actions { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.room-head h2 { margin-right:auto; font-size:1.3rem; }
+.review-layout { display:grid; grid-template-columns:30% 1fr; gap:24px; }
+.review-layout aside { display:flex; flex-direction:column; min-height:0; }
+.review-layout aside,#revision { height:65dvh; overflow:auto; }
+#queue { overflow:auto; }
+#queue button { text-align:left; width:100%; margin:4px 0; font-size:.9rem; }
+#queue small { display:block; color:#835e29; }
+#queue button[aria-pressed=true] { background:var(--sage); box-shadow:inset 4px 0 var(--forest); }
+#revision { padding:8px 12px; overflow-wrap:anywhere; }
+.source-edit { display:grid; grid-template-columns:1fr 1fr auto auto; gap:6px; align-items:center; margin:12px 0; }
+.source-edit input:last-child { grid-column:1/-1; }
+@media(max-width:760px){
+ #review-room {padding:15px;}
+ .review-layout {display:block;}
+ .review-layout aside {height:270px;}
+ #revision {height:auto; padding:12px 0;}
+ .source-edit {grid-template-columns:1fr 1fr;}
+ nav {flex-wrap:wrap;gap:8px;}
+ nav .button {padding:5px;}
+}
+#review-room .inbox-row {border-top:1px solid var(--line); padding:12px 2px; overflow-wrap:anywhere;}
+.inbox-row p {white-space:pre-wrap;}
+.inbox-row small {color:var(--muted);}
+@media(max-width:760px){ .room-head button {font-size:.85rem;} }
