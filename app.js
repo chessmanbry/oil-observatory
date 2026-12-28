@@ -199,6 +199,7 @@ function submitQuestion(question) {
   element('question').value = question;
   element('char-count').textContent = `${question.length} / 500 字`;
   location.hash = 'ask';
+  window.oilVideos?.submit(question);
   const {topic,exact,related} = engine.answer(question);
   const result = element('answer-result');
   result.innerHTML = topic ? `<div class="answer-block">${statusTag(topic)}

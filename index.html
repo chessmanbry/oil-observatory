@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://tlqvtzyudrxyebapuwsn.supabase.co; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://tlqvtzyudrxyebapuwsn.supabase.co; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="description" content="查閱食用油常見說法、研究證據與來源問答。台北大學資工系與詠鑠生活產學合作專題。">
 <title>油品風向標｜食用油迷思查證</title>
 <link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./style.css?v=706898a13f42"><link rel="stylesheet" href="./room.css?v=65357911765b">
 <script src="./supabase.js?v=4ec3b7e87b1e" defer></script><script src="./config.js?v=ab635bce3c3f" defer></script>
-<script src="./cloud.js?v=94c03bc872f3" defer></script><script src="./match.js?v=0d1076be9d9c" defer></script><script src="./app.js?v=acff09836118" defer></script>
-<script src="./room.js?v=80430cb9a94b" defer></script></head>
+<script src="./cloud.js?v=94c03bc872f3" defer></script><script src="./match.js?v=0d1076be9d9c" defer></script><script src="./app.js?v=830cfa237901" defer></script>
+<link rel="stylesheet" href="./videos.css?v=a44b1f2149a8"><script src="./room.js?v=80430cb9a94b" defer></script><script src="./videos.js?v=01634bf01641" defer></script></head>
 <body>
 <a class="skip" href="#main">跳至主要內容</a>
 <header class="site-header"><div class="header-inner"><a class="brand" href="#home"><img src="./favicon.svg" width="44" height="44" alt=""><span>油品風向標<small>食用油網路迷思分析</small></span></a><nav aria-label="主要選單"><a href="#topics" data-nav="topics">迷思與疑問</a><a href="#ask" data-nav="ask">用油問答</a><a href="#methods" data-nav="methods">研究方法</a></nav><a class="project-label" href="#topics" data-export>下載題庫 ↓</a></div></header>
@@ -39,10 +39,10 @@
 <section class="qa-invite"><div><p class="eyebrow">用油問答</p><h2>有個具體的用油問題？</h2><p>輸入問題，查閱解答、適用條件和出處。</p></div><a class="button primary" href="#ask">前往問答</a></section></div>
 </section>
 <section id="topics-view" class="view content-width" hidden><div class="page-heading"><p class="eyebrow">食用油資訊頁</p><h1>迷思與疑問</h1><p>先讀懂大家怎麼說，再看證據能回答到哪裡。</p></div><div class="filter-panel"><div class="search-field"><label for="topic-query">搜尋議題</label><input maxlength="500" id="topic-query" type="search" placeholder="搜尋油種、發煙點、反式脂肪…"></div><div><label for="topic-status">內容範圍</label><select id="topic-status"><option value="all">全部議題</option><option value="reviewed">公司已審閱</option><option value="ranked">正式 Top 20</option></select></div><button id="clear-filters" class="button subtle">清除篩選</button></div><div id="category-filters" class="category-filters" aria-label="依分類篩選"></div><p id="topic-result-count" class="result-count" aria-live="polite"></p><div id="topic-results" class="topic-grid"></div></section>
-<section id="ask-view" class="view content-width" hidden><div class="page-heading"><p class="eyebrow">從題庫找解答</p><h1>用你的方式，問一個問題。</h1><p>可以輸入簡稱或日常問法。問題不夠明確時，先挑選最接近的題目。</p></div><div class="ask-layout"><div class="ask-main"><form id="ask-form"><label for="question">你的食用油問題</label><textarea id="question" maxlength="500" rows="4" placeholder="例如：芥花油可以用來煎炒嗎？" required></textarea><div class="form-foot"><span id="char-count">0 / 500 字</span><button id="ask-button" type="submit" class="button primary">查詢答案</button></div></form><section id="answer-result" aria-live="polite" aria-busy="false"></section></div><aside class="ask-aside"><h2>可以從這裡開始</h2><div id="question-suggestions"></div><div class="aside-note"><h3>答案如何產生？</h3><p>在你的瀏覽器比對油名、料理方式與同義問句，直接顯示題庫內容。查詢文字不會送到外部搜尋服務。</p><p id="reviewed-summary"></p></div></aside></div></section>
+<section id="ask-view" class="view content-width" hidden><div class="page-heading"><p class="eyebrow">從題庫找解答</p><h1>用你的方式，問一個問題。</h1><p>可以輸入簡稱或日常問法。問題不夠明確時，先挑選最接近的題目。</p></div><div class="ask-layout"><div class="ask-main"><form id="ask-form"><label for="question">你的食用油問題</label><textarea id="question" maxlength="500" rows="4" placeholder="例如：芥花油可以用來煎炒嗎？" required></textarea><div class="form-foot"><span id="char-count">0 / 500 字</span><button id="ask-button" type="submit" class="button primary">查詢答案</button></div></form><section id="answer-result" aria-live="polite" aria-busy="false"></section></div><aside class="ask-aside"><h2>可以從這裡開始</h2><div id="question-suggestions"></div><div class="aside-note"><h3>答案如何產生？</h3><p>在你的瀏覽器比對油名、料理方式與同義問句，直接顯示題庫內容。開啟同步搜尋後，本站也會把你送出的原文交給 YouTube 搜尋影片。影片依相關性排列，未經公司審閱。</p><p id="reviewed-summary"></p></div></aside></div></section>
 <section id="methods-view" class="view content-width" hidden><div class="page-heading"><p class="eyebrow">研究方法與匿名回饋</p><h1>我們如何整理這些說法</h1><p>研究範圍、資料筆數與判讀方式，都能查閱。</p></div><div id="method-content"></div></section>
 <section id="detail-view" class="view content-width detail-width" hidden><a href="#topics" class="back-link">回到議題列表</a><article id="topic-detail"></article></section>
 <div id="load-status" class="content-width loading" role="status">正在讀取內容…</div>
 </main>
-<footer class="site-footer"><div class="content-width footer-inner"><div class="footer-brand">油品風向標<p>台北大學資工系 × 詠鑠生活</p></div><div><a href="#methods">研究方法與資料限制</a><p>油品風向標 · v4.0</p></div></div></footer>
+<footer class="site-footer"><div class="content-width footer-inner"><div class="footer-brand">油品風向標<p>台北大學資工系 × 詠鑠生活</p></div><div><a href="#methods">研究方法與資料限制</a><p>油品風向標 · v4.1</p></div></div></footer>
 </body></html>
